@@ -15,7 +15,7 @@ export default function FloatingButtons() {
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
     return (
-        <div className="fixed bottom-6 left-6 z-50 flex flex-col gap-3">
+        <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-[9999] flex flex-col gap-3 items-end">
             {/* Phone */}
             <a
                 href="tel:+918530730065"
