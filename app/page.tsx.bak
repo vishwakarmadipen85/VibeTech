@@ -1,0 +1,937 @@
+'use client'
+
+import Link from 'next/link'
+import React, { useState, useEffect, useRef } from 'react'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import FloatingButtons from '@/components/layout/FloatingButtons'
+import {
+    ArrowRight, Globe, Smartphone, Code, Palette, Brain, Cpu,
+    ChevronRight, Star, Quote, CheckCircle, TrendingUp, Users, Award, Zap,
+    ChevronLeft, Play, MousePointer
+} from 'lucide-react'
+
+import HeroOrbit from '@/components/three/HeroOrbit'
+import Magnetic from '@/components/ui/Magnetic'
+import { motion, AnimatePresence } from 'framer-motion'
+
+// --- DATA ---
+const techLogos = [
+    { name: 'React', emoji: '⚛️' },
+    { name: 'Next.js', emoji: '▲' },
+    { name: 'Node.js', emoji: '🟢' },
+    { name: 'Python', emoji: '🐍' },
+    { name: 'Flutter', emoji: '💙' },
+    { name: 'React Native', emoji: '📱' },
+    { name: 'AWS', emoji: '☁️' },
+    { name: 'Firebase', emoji: '🔥' },
+    { name: 'TensorFlow', emoji: '🧠' },
+    { name: 'TypeScript', emoji: '🔷' },
+    { name: 'MongoDB', emoji: '🍃' },
+    { name: 'PostgreSQL', emoji: '🐘' },
+    { name: 'Docker', emoji: '🐳' },
+    { name: 'Figma', emoji: '🎨' },
+]
+
+const industries = [
+    { icon: '🏦', title: 'FinTech', desc: 'Banking apps, dashboards & payment systems' },
+    { icon: '🏥', title: 'Healthcare', desc: 'Patient portals, telemedicine & healthtech' },
+    { icon: '🛍️', title: 'eCommerce', desc: 'AI-powered stores & marketplaces' },
+    { icon: '🎓', title: 'EdTech', desc: 'LMS, e-learning platforms & ed apps' },
+    { icon: '🏘️', title: 'Real Estate', desc: 'Property listing & management systems' },
+    { icon: '🚚', title: 'Logistics', desc: 'Fleet tracking & supply chain solutions' },
+    { icon: '🎮', title: 'Gaming', desc: 'Game apps, portals & leaderboards' },
+    { icon: '🔋', title: 'Energy & IoT', desc: 'Smart devices & energy dashboards' },
+]
+
+const services = [
+    { icon: Globe, title: 'Web Development', desc: 'High-performance web applications built with modern frameworks and pixel-perfect UI.', color: 'var(--primary)', gradient: 'from-primary/10 to-transparent', tags: ['Next.js', 'React', 'Node.js'], href: '/services/web' },
+    { icon: Smartphone, title: 'Mobile Apps', desc: 'Native and cross-platform mobile apps for iOS and Android that users love.', color: '#60a5fa', gradient: 'from-blue-400/10 to-transparent', tags: ['React Native', 'Swift', 'Kotlin'], href: '/services/app' },
+    { icon: Code, title: 'Custom Software', desc: 'Bespoke enterprise software solutions engineered for scale and reliability.', color: '#a78bfa', gradient: 'from-purple-400/10 to-transparent', tags: ['Python', 'Node.js', 'AWS'], href: '/services/software' },
+    { icon: Palette, title: 'UI/UX Design', desc: 'Intuitive, beautiful interfaces grounded in user research and human psychology.', color: '#34d399', gradient: 'from-emerald-400/10 to-transparent', tags: ['Figma', 'Prototyping', 'UX'], href: '/services/ui-ux' },
+    { icon: Brain, title: 'AI & ML Solutions', desc: 'Intelligent automation and predictive analytics that give your business a competitive edge.', color: '#f472b6', gradient: 'from-pink-400/10 to-transparent', tags: ['Python', 'TensorFlow', 'LLMs'], href: '/services/ai-ml' },
+    { icon: Cpu, title: 'IoT Development', desc: 'Connected device ecosystems and smart hardware integrations built to last.', color: '#fb923c', gradient: 'from-orange-400/10 to-transparent', tags: ['MQTT', 'ESP32', 'AWS IoT'], href: '/services/iot' },
+]
+
+const steps = [
+    { num: '01', title: 'Discover', desc: 'We dive deep into your goals, users, and market to uncover strategic opportunities.' },
+    { num: '02', title: 'Design', desc: 'We craft wireframes and high-fidelity prototypes that delight before a line of code is written.' },
+    { num: '03', title: 'Develop', desc: 'Our engineers build robust, scalable solutions using best-in-class technologies.' },
+    { num: '04', title: 'Deliver', desc: 'We deploy, test, and support — ensuring a flawless launch and continuous improvement.' },
+]
+
+const portfolio = [
+    {
+        title: 'FinFlow — Banking Dashboard',
+        category: 'Web',
+        tags: ['React', 'Node.js', 'PostgreSQL'],
+        color: '#E8712C',
+        desc: 'A comprehensive fintech dashboard with real-time transaction tracking, analytics, and AI-powered insights.',
+    },
+    {
+        title: 'MedSync — Healthcare App',
+        category: 'Mobile',
+        tags: ['React Native', 'Firebase', 'AI'],
+        color: '#60a5fa',
+        desc: 'Patient management platform connecting doctors and patients with smart appointment scheduling and telemedicine.',
+    },
+    {
+        title: 'ShopAI — E-commerce Platform',
+        category: 'AI',
+        tags: ['Next.js', 'Python', 'TensorFlow'],
+        color: '#a78bfa',
+        desc: 'AI-powered eCommerce with personalized recommendations, dynamic pricing, and 3D product visualization.',
+    },
+    {
+        title: 'TaskFlow — Project Manager',
+        category: 'Web',
+        tags: ['Next.js', 'MongoDB', 'TypeScript'],
+        color: '#34d399',
+        desc: 'Enterprise-grade project management tool with Kanban boards, analytics, and real-time collaboration.',
+    },
+    {
+        title: 'RideX — Driver App',
+        category: 'Mobile',
+        tags: ['Flutter', 'Firebase', 'Google Maps'],
+        color: '#f472b6',
+        desc: 'Full-featured ride-hailing mobile app with live tracking, in-app payments, and offline support.',
+    },
+    {
+        title: 'NeuralChat — AI Assistant',
+        category: 'AI',
+        tags: ['Python', 'LangChain', 'FastAPI'],
+        color: '#fb923c',
+        desc: 'Custom LLM-powered chatbot for enterprise customer support, trained on company knowledge bases.',
+    },
+]
+
+const testimonials = [
+    {
+        name: 'Sarah Chen',
+        role: 'CTO, FinFlow Inc.',
+        text: 'VibeTech delivered an exceptional banking dashboard beyond our expectations. The attention to detail, performance, and security was outstanding. Highly recommended.',
+        rating: 5,
+    },
+    {
+        name: 'Marcus Williams',
+        role: 'Founder, MedSync',
+        text: 'The team at VibeTech truly understood our vision. They turned a complex healthcare requirement into an intuitive, beautiful app in record time.',
+        rating: 5,
+    },
+    {
+        name: 'Aisha Patel',
+        role: 'Product Lead, ShopAI',
+        text: 'Working with VibeTech was seamless from day one. Their process is transparent, their code is clean, and the results speak for themselves.',
+        rating: 5,
+    },
+]
+
+const stats = [
+    { value: 150, suffix: '+', label: 'Projects Delivered', icon: CheckCircle },
+    { value: 80, suffix: '+', label: 'Happy Clients', icon: Users },
+    { value: 6, suffix: '+', label: 'Years of Excellence', icon: Award },
+    { value: 99, suffix: '%', label: 'Client Satisfaction', icon: TrendingUp },
+]
+
+// --- COMPONENTS ---
+function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
+    const [count, setCount] = useState(0)
+    const ref = useRef<HTMLDivElement>(null)
+    const started = useRef(false)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting && !started.current) {
+                started.current = true
+                let start = 0
+                const duration = 1800
+                const step = Math.ceil(value / (duration / 16))
+                const timer = setInterval(() => {
+                    start += step
+                    if (start >= value) { setCount(value); clearInterval(timer) }
+                    else setCount(start)
+                }, 16)
+            }
+        }, { threshold: 0.5 })
+        if (ref.current) observer.observe(ref.current)
+        return () => observer.disconnect()
+    }, [value])
+
+    return <div ref={ref}>{count}{suffix}</div>
+}
+
+// Features for solutions section
+const features = [
+    { title: 'Quick Setup', desc: 'From concept to deployment in weeks, not months.' },
+    { title: 'Premium UX', desc: 'Interfaces users actually love and return to.' },
+    { title: 'Clean Code', desc: 'Maintainable, documented, and scalable architecture.' },
+    { title: '100% Custom', desc: 'No templates. Built specifically for your brand.' },
+]
+
+// Floating tech badge positions on the featured card
+const floatPositions = [
+    { top: '12%', left: '10%' },
+    { top: '10%', right: '12%' },
+    { top: '45%', left: '4%' },
+    { top: '45%', right: '4%' },
+    { bottom: '15%', left: '10%' },
+    { bottom: '12%', right: '10%' },
+]
+
+// ServicesCarousel Spotlight Showcase
+function ServicesCarousel({ services }: { services: any[] }) {
+    const [active, setActive] = useState(0)
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+    const carouselRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const t = setInterval(() => setActive(a => (a + 1) % services.length), 5000)
+        return () => clearInterval(t)
+    }, [services.length])
+
+    const handleMouseMove = (e: React.MouseEvent) => {
+        if (!carouselRef.current) return
+        const rect = carouselRef.current.getBoundingClientRect()
+        setMousePos({
+            x: (e.clientX - rect.left) / rect.width - 0.5,
+            y: (e.clientY - rect.top) / rect.height - 0.5,
+        })
+    }
+
+    const featured = services[active]
+
+    return (
+        <div
+            ref={carouselRef}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => setMousePos({ x: 0, y: 0 })}
+            className="perspective-1000 py-10"
+        >
+            <div className="flex flex-col lg:flex-row gap-8 items-center lg:items-stretch">
+                {/* Featured Spotlight Card */}
+                <motion.div
+                    layoutId="service-card-active"
+                    className="relative rounded-[2.5rem] p-10 flex flex-col justify-between overflow-hidden shadow-2xl z-20 w-full lg:w-[450px] min-h-[500px]"
+                    style={{
+                        background: `linear-gradient(145deg, ${featured.color} 0%, var(--primary-dark) 100%)`,
+                        rotateX: mousePos.y * -15,
+                        rotateY: mousePos.x * 15,
+                        transformStyle: 'preserve-3d'
+                    }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                >
+                    {/* Glass Shine */}
+                    <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent opacity-50 z-0" />
+                    <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent w-full skew-x-12 z-0"
+                        animate={{ x: ['-100%', '100%'] }}
+                        transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+                    />
+
+                    {/* Tags */}
+                    <div className="relative z-10 flex flex-wrap gap-2 mb-8" style={{ transform: 'translateZ(40px)' }}>
+                        {featured.tags.map((tag: string) => (
+                            <span key={tag} className="px-3 py-1 rounded-full text-[10px] font-bold bg-white/20 text-white border border-white/30 backdrop-blur-md">
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+
+                    {/* Central Icon Area */}
+                    <div className="flex-1 flex items-center justify-center relative py-10" style={{ transform: 'translateZ(60px)' }}>
+                        <motion.div
+                            className="absolute inset-0 rounded-full border-2 border-dashed border-white/20"
+                            animate={{ rotate: 360 }}
+                            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                        />
+                        <div className="w-32 h-32 rounded-full bg-white flex items-center justify-center shadow-2xl relative z-10">
+                            <featured.icon className="w-16 h-16" style={{ color: featured.color }} />
+                        </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="relative z-10" style={{ transform: 'translateZ(30px)' }}>
+                        <motion.h3
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            key={featured.title}
+                            className="font-display font-extrabold text-3xl text-white mb-3"
+                        >
+                            {featured.title}
+                        </motion.h3>
+                        <p className="text-white/80 text-sm mb-6 max-w-sm">{featured.desc}</p>
+                        <Link href={featured.href} className="btn-primary bg-white text-slate-900 hover:bg-white hover:scale-105 border-none shadow-none py-3 px-8 text-sm font-bold">
+                            View Details <ArrowRight className="w-4 h-4 ml-2" />
+                        </Link>
+                    </div>
+                </motion.div>
+
+                {/* Grid of Other Services */}
+                <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    {services.map((s, i) => (
+                        <motion.button
+                            key={s.title}
+                            onClick={() => setActive(i)}
+                            layoutId={active === i ? undefined : `service-card-${i}`}
+                            className={`relative rounded-3xl p-6 flex flex-col items-center justify-center gap-4 transition-all duration-500 group overflow-hidden ${active === i ? 'opacity-0 pointer-events-none' : 'bg-white border border-black/5 hover:border-primary/30 hover:shadow-xl'
+                                }`}
+                        >
+                            <div
+                                className="w-16 h-16 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110"
+                                style={{ background: `${s.color}10`, border: `1px solid ${s.color}20` }}
+                            >
+                                <s.icon className="w-8 h-8" style={{ color: s.color }} />
+                            </div>
+                            <span className="font-display font-bold text-xs text-slate-600 group-hover:text-slate-900 transition-colors text-center">
+                                {s.title}
+                            </span>
+
+                            {/* Hover Backdrop */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </motion.button>
+                    ))}
+                </div>
+            </div>
+
+            {/* Pagination Controls */}
+            <div className="flex justify-center lg:justify-start gap-3 mt-12">
+                {services.map((_, i) => (
+                    <button
+                        key={i}
+                        onClick={() => setActive(i)}
+                        aria-label={`Service ${i + 1}`}
+                        className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-2 bg-primary' : 'w-2 h-2 bg-black/10 hover:bg-black/20'
+                            }`}
+                    />
+                ))}
+            </div>
+        </div>
+    )
+}
+
+export default function Home() {
+    const [activeTestimonial, setActiveTestimonial] = useState(0)
+    const [activePortfolioTab, setActivePortfolioTab] = useState('All')
+
+    // Scroll Reveal Logic
+    useEffect(() => {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed')
+                }
+            })
+        }, observerOptions)
+
+        const elements = document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale')
+        elements.forEach(el => observer.observe(el))
+
+        return () => observer.disconnect()
+    }, [])
+
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+    const [winSize, setWinSize] = useState({ w: 1200, h: 800 })
+
+    useEffect(() => {
+        setWinSize({ w: window.innerWidth, h: window.innerHeight })
+        const handleMouseMove = (e: MouseEvent) => {
+            setMousePos({ x: e.clientX, y: e.clientY })
+        }
+        const handleResize = () => setWinSize({ w: window.innerWidth, h: window.innerHeight })
+        window.addEventListener('mousemove', handleMouseMove)
+        window.addEventListener('resize', handleResize)
+        return () => {
+            window.removeEventListener('mousemove', handleMouseMove)
+            window.removeEventListener('resize', handleResize)
+        }
+    }, [])
+
+    return (
+        <>
+            {/* ═══════════════════ HERO ═══════════════════ */}
+            <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
+                {/* Background effects */}
+                <div className="absolute inset-0 z-0">
+                    <motion.div
+                        className="hero-blob top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/30"
+                        animate={{
+                            x: (mousePos.x - winSize.w / 2) * 0.02,
+                            y: (mousePos.y - winSize.h / 2) * 0.02,
+                        }}
+                    />
+                    <motion.div
+                        className="hero-blob bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple/20"
+                        style={{ animationDelay: '2s' }}
+                        animate={{
+                            x: (mousePos.x - winSize.w / 2) * -0.03,
+                            y: (mousePos.y - winSize.h / 2) * -0.03,
+                        }}
+                    />
+                    <div className="absolute inset-0 grid-pattern opacity-40" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/60 to-navy" />
+                </div>
+
+                <div className="container-custom relative z-10 grid lg:grid-cols-2 gap-12 items-center min-h-[calc(100vh-80px)] py-12">
+                    {/* Text content */}
+                    <div className="order-2 lg:order-1 reveal-left">
+                        <div className="badge-orange mb-6 animate-breathe">
+                            <Zap className="w-3.5 h-3.5 fill-primary" />
+                            Premium Digital Agency
+                        </div>
+                        <h1 className="font-display font-extrabold text-5xl md:text-7xl text-slate-900 leading-[1.1] tracking-tight mb-6" style={{ color: 'var(--text-1)' }}>
+                            {"Scale Your ".split("").map((char, i) => (
+                                <motion.span
+                                    key={i}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: i * 0.03 }}
+                                    className="char-reveal"
+                                >
+                                    {char === " " ? "\u00A0" : char}
+                                </motion.span>
+                            ))}
+                            <span className="gradient-text">Vision</span>
+                            <br />
+                            {"With Precision".split("").map((char, i) => (
+                                <motion.span
+                                    key={i}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.5 + i * 0.03 }}
+                                    className="char-reveal"
+                                >
+                                    {char === " " ? "\u00A0" : char}
+                                </motion.span>
+                            ))}
+                        </h1>
+                        <p className="text-slate-600 text-lg md:text-xl leading-relaxed max-w-lg mb-10" style={{ color: 'var(--text-2)' }}>
+                            We craft exceptional digital products — high-end websites, mobile apps, and AI solutions that captivate audiences and accelerate growth.
+                        </p>
+                        <div className="flex flex-wrap gap-5">
+                            <Magnetic>
+                                <Link href="/contact" className="btn-primary group">
+                                    <span>Start Your Project</span>
+                                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                </Link>
+                            </Magnetic>
+                            <Magnetic>
+                                <Link href="/portfolio" className="btn-outline group">
+                                    <Play className="w-4 h-4 fill-slate-900 group-hover:fill-primary transition-colors" />
+                                    <span>View Our Work</span>
+                                </Link>
+                            </Magnetic>
+                        </div>
+
+                        {/* Social proof strip */}
+                        <div className="mt-16 flex items-center gap-6 animate-fade-in delay-500">
+                            <div className="flex -space-x-3">
+                                {[1, 2, 3, 4].map(i => (
+                                    <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-white flex items-center justify-center text-xs font-bold text-slate-400 overflow-hidden shadow-sm">
+                                        <div className="w-full h-full bg-gradient-to-br from-black/5 to-transparent" />
+                                    </div>
+                                ))}
+                            </div>
+                            <div>
+                                <div className="flex gap-0.5 mb-1">
+                                    {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-primary text-primary" />)}
+                                </div>
+                                <p className="text-slate-500 text-sm font-medium" style={{ color: 'var(--text-3)' }}>Trusted by <span className="text-slate-900" style={{ color: 'var(--text-1)' }}>150+ Happy Clients</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 3D Scene / Visual */}
+                    <div className="order-1 lg:order-2 h-[450px] lg:h-[650px] w-full relative reveal-scale delay-200">
+                        <div className="absolute inset-0 bg-primary/10 rounded-full blur-[120px] animate-breathe" />
+                        <HeroOrbit />
+
+                        {/* Floating stat badges */}
+                        <div className="absolute top-10 right-0 bg-white/90 backdrop-blur-xl border border-black/5 shadow-xl rounded-2xl p-4 flex items-center gap-3 animate-float z-20">
+                            <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <Award className="w-5 h-5 text-primary" />
+                            </div>
+                            <div>
+                                <p className="text-slate-900 font-bold text-sm leading-none" style={{ color: 'var(--text-1)' }}>Top Rated</p>
+                                <p className="text-slate-500 text-[10px] mt-1 font-medium italic">Clutch 5.0</p>
+                            </div>
+                        </div>
+
+                        <div className="absolute bottom-20 -left-4 bg-white/90 backdrop-blur-xl border border-black/5 shadow-xl rounded-2xl p-4 flex items-center gap-3 animate-float-slow delay-300 z-20">
+                            <div className="w-10 h-10 rounded-xl bg-purple/20 flex items-center justify-center">
+                                <Zap className="w-5 h-5 text-purple" />
+                            </div>
+                            <div>
+                                <p className="text-slate-900 font-bold text-sm leading-none" style={{ color: 'var(--text-1)' }}>Hyper Fast</p>
+                                <p className="text-slate-500 text-[10px] mt-1 font-medium italic">Next.js 14</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Scroll indicator */}
+                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 text-xs animate-bounce font-medium uppercase tracking-widest opacity-60">
+                    <div className="w-5 h-8 border-2 border-black/10 rounded-full relative">
+                        <div className="w-1 h-1 bg-primary rounded-full absolute top-1 left-1/2 -translate-x-1/2 animate-bounce" />
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ TECH MARQUEE ═══════════════════ */}
+            <div className="py-20 bg-navy relative z-10 overflow-hidden perspective-2000">
+                <div className="tilt-3d py-12 border-y border-black/5 bg-white/40 backdrop-blur-md relative scale-110">
+                    {/* Edge Fades */}
+                    <div className="absolute inset-y-0 left-0 w-64 bg-gradient-to-r from-navy via-navy/80 to-transparent z-20 pointer-events-none" />
+                    <div className="absolute inset-y-0 right-0 w-64 bg-gradient-to-l from-navy via-navy/80 to-transparent z-20 pointer-events-none" />
+
+                    {/* Row 1: Leftward */}
+                    <div className="flex animate-marquee whitespace-nowrap mb-8 pb-4">
+                        {[...techLogos, ...techLogos, ...techLogos].map((t, i) => (
+                            <div key={`r1-${i}`} className="flex items-center gap-4 px-12 transition-all duration-500 group cursor-default shrink-0">
+                                <div className="w-16 h-16 rounded-2xl bg-white border border-black/5 flex items-center justify-center text-3xl group-hover:scale-110 shadow-lg shadow-black/5 transition-all group-hover:shadow-primary/20 group-hover:-translate-y-2">
+                                    {t.emoji}
+                                </div>
+                                <span className="text-slate-600 font-display font-bold text-xl tracking-tight group-hover:text-primary transition-colors" style={{ color: 'var(--text-1)' }}>
+                                    {t.name}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Row 2: Rightward (Reverse) */}
+                    <div className="flex animate-marquee-reverse whitespace-nowrap opacity-80 hover:opacity-100 transition-opacity duration-500">
+                        {[...techLogos, ...techLogos, ...techLogos].reverse().map((t, i) => (
+                            <div key={`r2-${i}`} className="flex items-center gap-4 px-12 transition-all duration-500 group cursor-default shrink-0">
+                                <div className="w-14 h-14 rounded-2xl bg-white/80 border border-black/5 flex items-center justify-center text-2xl group-hover:scale-110 shadow-md transition-all group-hover:shadow-purple/20 group-hover:-translate-y-2">
+                                    {t.emoji}
+                                </div>
+                                <span className="text-slate-500 font-display font-semibold text-lg tracking-tight group-hover:text-purple transition-colors" style={{ color: 'var(--text-2)' }}>
+                                    {t.name}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            {/* ═══════════════════ SERVICES ═══════════════════ */}
+            <section className="section-padding relative">
+                <div className="absolute inset-0 dot-pattern opacity-10" />
+
+                <div className="container-custom relative">
+                    <div className="mb-16 reveal">
+                        <div className="badge-orange mb-5">⟹ What We Do</div>
+                        <div className="grid lg:grid-cols-2 gap-10 items-end">
+                            <h2 className="font-display font-extrabold text-4xl md:text-5xl lg:text-6xl text-slate-900 leading-tight" style={{ color: 'var(--text-1)' }}>
+                                One Stop Solution For <br />
+                                <span className="gradient-text">All Your Need</span>
+                            </h2>
+                            <p className="text-slate-600 text-lg leading-relaxed max-w-xl" style={{ color: 'var(--text-2)' }}>
+                                Looking for a complete tech partner? VibeTech is an all-in-one IT provider — covering high-end web & app development, UI/UX, AI solutions, and IoT systems.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="reveal-up delay-200">
+                        <ServicesCarousel services={services} />
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ SOLUTIONS / FEATURES ═══════════════════ */}
+            <section className="section-padding relative overflow-hidden">
+                <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#E8712C]/5 to-transparent pointer-events-none" />
+                <div className="container-custom grid lg:grid-cols-2 gap-16 items-center">
+                    {/* Left: Visual (Living Dashboard) */}
+                    <div className="relative group/dashboard perspective-2000">
+                        <motion.div
+                            className="bg-white border border-black/5 rounded-[3rem] p-10 relative overflow-hidden shadow-2xl transition-all duration-700"
+                            whileHover={{
+                                rotateX: -5,
+                                rotateY: 5,
+                                scale: 1.02,
+                                translateZ: 20
+                            }}
+                            style={{ transformStyle: 'preserve-3d' }}
+                        >
+                            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-white to-purple/10" />
+                            <div className="absolute inset-0 border-animation" />
+
+                            <div className="relative z-10 space-y-6">
+                                {/* Mock UI screens with dynamic data */}
+                                {[
+                                    { label: 'Dashboard Analytics', w: '100%', color: 'var(--primary)', val: '98%' },
+                                    { label: 'User Interface', w: '85%', color: '#60a5fa', val: '4.9★' },
+                                    { label: 'API Performance', w: '92%', color: '#a78bfa', val: '99.9%' },
+                                ].map((item, i) => (
+                                    <div key={i} className="bg-white/60 backdrop-blur-md rounded-2xl p-5 border border-black/5 shadow-sm group/bar transition-all hover:bg-white/80" style={{ transform: 'translateZ(30px)' }}>
+                                        <div className="flex justify-between items-center mb-3">
+                                            <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">{item.label}</span>
+                                            <span className="text-xs font-black" style={{ color: item.color }}>
+                                                {item.val}
+                                            </span>
+                                        </div>
+                                        <div className="h-2 bg-black/5 rounded-full overflow-hidden">
+                                            <motion.div
+                                                className="h-full rounded-full"
+                                                initial={{ width: 0 }}
+                                                whileInView={{ width: item.w }}
+                                                animate={{
+                                                    width: [item.w, (parseInt(item.w) - 5) + '%', item.w],
+                                                    transition: { duration: 4, repeat: Infinity, ease: 'easeInOut' }
+                                                }}
+                                                style={{ background: `linear-gradient(90deg, ${item.color}, var(--primary))` }}
+                                            />
+                                        </div>
+                                    </div>
+                                ))}
+
+                                {/* Code snippet with typing effect */}
+                                <div className="bg-[#0F172A] rounded-2xl p-6 font-mono text-sm border border-white/5 shadow-2xl relative overflow-hidden" style={{ transform: 'translateZ(50px)' }}>
+                                    <div className="absolute top-0 right-0 p-3 opacity-20">
+                                        <div className="w-2 h-2 rounded-full bg-red-400 mb-1" />
+                                        <div className="w-2 h-2 rounded-full bg-yellow-400 mb-1" />
+                                        <div className="w-2 h-2 rounded-full bg-green-400" />
+                                    </div>
+                                    <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-2">
+                                        <div className="w-3 h-3 rounded-full bg-primary/20" />
+                                        <span className="text-white/40 text-[10px]">build.ts</span>
+                                    </div>
+                                    <div className="space-y-1">
+                                        <p className="flex gap-2">
+                                            <span className="text-[#60a5fa]">const</span>
+                                            <span className="text-white">vibetech</span>
+                                            <span className="text-white/40">=</span>
+                                            <span className="text-[#34d399]">new</span>
+                                            <span className="text-[#a78bfa]">Agency</span>
+                                            <span className="text-white/60">()</span>
+                                        </p>
+                                        <p className="flex gap-2">
+                                            <span className="text-primary">await</span>
+                                            <span className="text-white">vibetech</span>
+                                            <span className="text-white/40">.</span>
+                                            <span className="text-[#60a5fa]">optimize</span>
+                                            <span className="text-white/60">(</span>
+                                            <span className="text-[#E8712C]">"premium"</span>
+                                            <span className="text-white/60">)</span>
+                                        </p>
+                                        <p className="text-primary/60 mt-4 text-[11px] italic">// Success: 150+ engines running</p>
+                                    </div>
+                                    <motion.div
+                                        className="absolute bottom-0 left-0 h-[2px] bg-primary/50"
+                                        animate={{ width: ['0%', '100%', '0%'] }}
+                                        transition={{ duration: 3, repeat: Infinity }}
+                                    />
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        {/* High-End Floating Badge */}
+                        <motion.div
+                            className="absolute -top-6 -right-6 w-24 h-24 rounded-[2rem] bg-gradient-to-br from-primary to-primary-dark p-[1px] shadow-[0_20px_50px_rgba(115,188,243,0.3)] z-20 group-hover:scale-110 transition-transform duration-500"
+                            animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
+                            transition={{ duration: 5, repeat: Infinity }}
+                            style={{ transformStyle: 'preserve-3d' }}
+                        >
+                            <div className="w-full h-full rounded-[2rem] bg-[#0F172A] flex flex-col items-center justify-center relative overflow-hidden">
+                                <div className="absolute inset-0 bg-primary/10 animate-pulse" />
+                                <div className="relative z-10 text-center">
+                                    <div className="text-primary font-black text-2xl leading-none">99%</div>
+                                    <div className="text-white/50 text-[10px] uppercase font-bold tracking-widest mt-1">Growth</div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+
+                    {/* Right: Interactive Feature Cards */}
+                    <div>
+                        <div className="badge-orange mb-5">⟹ Why Us</div>
+                        <h2 className="font-display font-extrabold text-4xl md:text-5xl text-slate-900 mb-8" style={{ color: 'var(--text-1)' }}>
+                            Software That <br />
+                            <span className="gradient-text">Actually Moves You</span>
+                        </h2>
+
+                        <div className="grid sm:grid-cols-2 gap-4">
+                            {features.map((f, i) => (
+                                <motion.div
+                                    key={i}
+                                    whileHover={{ y: -5 }}
+                                    className="bg-white border border-black/5 rounded-3xl p-6 transition-all duration-300 hover:shadow-xl hover:border-primary/20 group cursor-default"
+                                >
+                                    <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary group-hover:border-transparent group-hover:scale-110 transition-all duration-500">
+                                        <CheckCircle className="w-6 h-6 text-primary group-hover:text-white" />
+                                    </div>
+                                    <h4 className="text-slate-900 font-bold mb-2 group-hover:text-primary transition-colors" style={{ color: 'var(--text-1)' }}>{f.title}</h4>
+                                    <p className="text-slate-500 text-sm leading-relaxed" style={{ color: 'var(--text-2)' }}>{f.desc}</p>
+
+                                    <div className="mt-4 flex opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <div className="h-1 w-12 rounded-full bg-gradient-to-r from-primary to-transparent" />
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ HOW WE WORK ═══════════════════ */}
+            <section className="section-padding bg-black/[0.01] relative overflow-hidden" style={{ backgroundColor: 'var(--navy-mid)' }}>
+                <div className="hero-blob top-0 left-0 w-96 h-96 bg-primary/10" />
+                <div className="hero-blob bottom-0 right-0 w-[500px] h-[500px] bg-purple/10" />
+
+                <div className="container-custom relative">
+                    <div className="text-center mb-20 reveal">
+                        <div className="badge-orange mb-5">⟹ Our Process</div>
+                        <h2 className="font-display font-extrabold text-4xl md:text-6xl text-slate-900 mb-6" style={{ color: 'var(--text-1)' }}>
+                            How Do We <span className="gradient-text">Work?</span>
+                        </h2>
+                        <p className="text-slate-600 max-w-2xl mx-auto text-lg" style={{ color: 'var(--text-2)' }}>A proven data-driven process honed over years to deliver exceptional outcomes.</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                        {/* Connecting line */}
+                        <div className="hidden lg:block absolute top-[60px] left-[10%] right-[10%] h-[2px] z-0 overflow-hidden">
+                            <div className="w-full h-full bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+                            <div className="absolute inset-0 w-1/4 h-full bg-gradient-to-r from-transparent via-white/50 to-transparent animate-shimmer" style={{ backgroundSize: '200% 100%' }} />
+                        </div>
+
+                        {steps.map((step, i) => (
+                            <div key={step.num} className={`relative group z-10 reveal-up delay-${i * 100}`}>
+                                <div className="bg-white border border-black/5 rounded-[2.5rem] p-8 relative overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 h-full">
+                                    <div className="relative z-10">
+                                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-all duration-500">
+                                            <span className="text-primary font-display font-extrabold text-xl">{step.num}</span>
+                                        </div>
+                                        <h3 className="font-display font-bold text-2xl text-slate-900 mb-4 group-hover:text-primary transition-colors" style={{ color: 'var(--text-1)' }}>{step.title}</h3>
+                                        <p className="text-slate-500 text-base leading-relaxed" style={{ color: 'var(--text-2)' }}>{step.desc}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ INDUSTRIES ═══════════════════ */}
+            <section className="section-padding relative overflow-hidden">
+                <div className="absolute inset-0 bg-black/[0.01]" style={{ backgroundColor: 'var(--navy-mid)' }} />
+                <div className="hero-blob top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-primary/5 opacity-40" />
+
+                <div className="container-custom relative">
+                    <div className="text-center mb-16 reveal">
+                        <div className="badge-orange mb-5">⟹ Industries We Serve</div>
+                        <h2 className="font-display font-extrabold text-4xl md:text-6xl text-slate-900 mb-6" style={{ color: 'var(--text-1)' }}>
+                            Tailored Solutions For <span className="gradient-text">Every Industry</span>
+                        </h2>
+                        <p className="text-slate-600 max-w-2xl mx-auto text-lg" style={{ color: 'var(--text-2)' }}>
+                            From startups to global enterprises, we bring deep domain expertise across multiple strategic sectors.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                        {industries.map((ind, i) => (
+                            <div
+                                key={ind.title}
+                                className={`group bg-white border border-black/5 rounded-3xl p-8 text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 reveal-up delay-${(i % 4) * 100}`}
+                            >
+                                <div className="relative z-10">
+                                    <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-black/5 flex items-center justify-center mx-auto mb-6 text-3xl group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-500">
+                                        {ind.icon}
+                                    </div>
+                                    <h3 className="font-display font-bold text-slate-900 text-xl mb-3 group-hover:text-primary transition-colors" style={{ color: 'var(--text-1)' }}>{ind.title}</h3>
+                                    <p className="text-slate-500 text-sm leading-relaxed" style={{ color: 'var(--text-3)' }}>{ind.desc}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ STATS ═══════════════════ */}
+            <section className="relative overflow-hidden py-24 bg-gradient-to-r from-primary-dark via-primary to-primary-dark shadow-[inset_0_0_100px_rgba(0,0,0,0.1)]">
+                <div className="absolute inset-0 opacity-10 grid-pattern" />
+                <div className="absolute inset-0 bg-shimmer opacity-5 blur-xl" style={{ animation: 'shimmer 10s linear infinite' }} />
+
+                <div className="container-custom relative">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
+                        {stats.map((stat, i) => (
+                            <div key={i} className="text-center reveal-scale">
+                                <div className="stat-number text-5xl md:text-7xl text-white mb-3 flex justify-center drop-shadow-lg">
+                                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                                </div>
+                                <p className="text-white/90 text-sm md:text-base font-bold uppercase tracking-widest">{stat.label}</p>
+                                <div className="w-12 h-1 bg-white/30 mx-auto mt-4 rounded-full" />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ PORTFOLIO ═══════════════════ */}
+            <section className="section-padding bg-cream relative" style={{ backgroundColor: 'var(--navy)' }}>
+                <div className="container-custom">
+                    <div className="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                        <div>
+                            <div className="badge-orange mb-5">⟹ Our Selected Work</div>
+                            <h2 className="font-display font-extrabold text-4xl md:text-5xl lg:text-6xl text-slate-900 leading-tight" style={{ color: 'var(--text-1)' }}>
+                                Proud Projects That <br />
+                                <span className="gradient-text">Define Excellence</span>
+                            </h2>
+                        </div>
+                        <Link href="/portfolio" className="btn-outline group mt-8 md:mt-0">
+                            <span>View All Case Studies</span>
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                    </div>
+
+                    {/* Filter tabs */}
+                    <div className="flex flex-wrap gap-3 mb-10 reveal">
+                        {['All', 'Web', 'Mobile', 'AI'].map(tab => (
+                            <button
+                                key={tab}
+                                onClick={() => setActivePortfolioTab(tab)}
+                                className={`px-7 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${activePortfolioTab === tab
+                                    ? 'bg-primary text-white shadow-lg scale-105'
+                                    : 'bg-white text-slate-500 border border-black/5 hover:border-primary/40 hover:text-primary shadow-sm'
+                                    }`}
+                            >
+                                {tab}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {portfolio
+                            .filter(p => activePortfolioTab === 'All' || p.category === activePortfolioTab)
+                            .map((p, i) => (
+                                <div key={i} className="group reveal-up" style={{ transitionDelay: `${(i % 3) * 150}ms` }}>
+                                    <div className="bg-white border border-black/5 rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
+                                        {/* Mock preview ── browser frame */}
+                                        <div className="relative aspect-[1.6/1] overflow-hidden bg-slate-50" style={{ background: `linear-gradient(135deg, ${p.color}08 0%, ${p.color}03 100%)` }}>
+                                            {/* Mac browser dots */}
+                                            <div className="absolute top-4 left-5 flex gap-1.5 z-10">
+                                                <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+                                                <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+                                                <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+                                            </div>
+
+                                            <div className="absolute inset-0 flex items-center justify-center p-8 pt-12 transform group-hover:scale-105 transition-transform duration-700">
+                                                <div className="w-full h-full rounded-2xl border border-black/5 bg-white shadow-2xl flex flex-col overflow-hidden">
+                                                    <div className="h-6 bg-slate-50 border-b border-black/5 px-3 flex items-center">
+                                                        <div className="w-3/4 h-1.5 rounded-full bg-slate-100" />
+                                                    </div>
+                                                    <div className="flex-1 p-4 grid grid-cols-3 gap-3">
+                                                        <div className="col-span-2 space-y-3">
+                                                            <div className="h-2 w-full bg-slate-100 rounded-full" />
+                                                            <div className="h-2 w-5/6 bg-slate-50 rounded-full" />
+                                                            <div className="h-24 w-full bg-slate-50 rounded-2xl" />
+                                                        </div>
+                                                        <div className="space-y-3">
+                                                            <div className="h-12 w-full bg-slate-100 rounded-xl" />
+                                                            <div className="h-12 w-full bg-slate-50 rounded-xl" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Category tag */}
+                                            <div className="absolute bottom-5 left-5 bg-white/90 backdrop-blur-md border border-black/5 px-3 py-1 rounded-full text-[10px] font-bold text-slate-500 uppercase tracking-widest shadow-sm">
+                                                {p.category}
+                                            </div>
+                                        </div>
+
+                                        <div className="p-8 flex flex-col flex-1">
+                                            <h3 className="font-display font-bold text-2xl text-slate-900 mb-3 group-hover:text-primary transition-colors" style={{ color: 'var(--text-1)' }}>{p.title}</h3>
+                                            <p className="text-slate-500 text-base mb-6 flex-1 line-clamp-3 leading-relaxed" style={{ color: 'var(--text-3)' }}>{p.desc}</p>
+                                            <div className="flex flex-wrap gap-2 mb-8">
+                                                {p.tags.map(tag => (
+                                                    <span key={tag} className="text-[10px] font-bold px-3 py-1.5 rounded-lg bg-slate-50 text-slate-400 border border-black/5 uppercase tracking-wider">{tag}</span>
+                                                ))}
+                                            </div>
+                                            <div className="flex items-center gap-2 text-primary text-sm font-extrabold uppercase tracking-widest group-hover:gap-4 transition-all duration-300">
+                                                Case Study <ArrowRight className="w-4 h-4" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ TESTIMONIALS ═══════════════════ */}
+            <section className="section-padding relative overflow-hidden bg-black/[0.01]" style={{ backgroundColor: 'var(--navy-mid)' }}>
+                <div className="hero-blob bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-purple/10" />
+                <div className="container-custom relative">
+                    <div className="text-center mb-16 reveal">
+                        <div className="badge-orange mb-5">⟹ Testimonials</div>
+                        <h2 className="font-display font-extrabold text-4xl md:text-6xl text-slate-900 mb-6" style={{ color: 'var(--text-1)' }}>
+                            What Our <span className="gradient-text">Clients Say</span>
+                        </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {testimonials.map((t, i) => (
+                            <div key={i} className="reveal-up" style={{ transitionDelay: `${i * 150}ms` }}>
+                                <div className="bg-white border border-black/5 rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl transition-all duration-500 relative h-full">
+                                    <div className="absolute top-8 right-8 text-6xl text-primary/10 font-serif leading-none">&quot;</div>
+                                    <div className="relative z-10">
+                                        <div className="flex gap-1 mb-6">
+                                            {[...Array(t.rating)].map((_, i) => (
+                                                <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                                            ))}
+                                        </div>
+                                        <p className="text-slate-600 text-lg leading-relaxed mb-8 italic" style={{ color: 'var(--text-2)' }}>&quot;{t.text}&quot;</p>
+                                        <div className="flex items-center gap-4 pt-6 border-t border-black/5">
+                                            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-purple flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                                                {t.name[0]}
+                                            </div>
+                                            <div>
+                                                <h4 className="text-slate-900 font-bold text-lg leading-none mb-1" style={{ color: 'var(--text-1)' }}>{t.name}</h4>
+                                                <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-4)' }}>{t.role}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════ CTA BANNER ═══════════════════ */}
+            <section className="py-24 relative overflow-hidden mx-4 md:mx-8 mb-12 rounded-[3.5rem] shadow-2xl reveal-up" style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, #3498db 100%)' }}>
+                <div className="absolute inset-0 overflow-hidden">
+                    <div className="absolute -top-24 -left-24 w-[400px] h-[400px] rounded-full border border-white/10 animate-spin-slow" />
+                    <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full border border-white/5 animate-spin-reverse" />
+                    <div className="absolute top-1/2 left-[10%] w-3 h-3 rounded-full bg-white/30 animate-float" />
+                    <div className="absolute bottom-1/4 right-[25%] w-4 h-4 rounded-full bg-white/20 animate-float-slow" />
+                    <div className="absolute inset-0 grid-pattern opacity-10" />
+                </div>
+
+                <div className="container-custom relative z-10 text-center">
+                    <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/30 rounded-full px-5 py-2 text-white text-sm font-bold mb-8 animate-breathe">
+                        <span className="w-2.5 h-2.5 rounded-full bg-white ripple-dot relative" />
+                        Available for New Projects
+                    </div>
+                    <h2 className="font-display font-extrabold text-4xl md:text-6xl lg:text-7xl text-white mb-8 leading-tight">
+                        Ready to Build Something <br /> Extraordinary?
+                    </h2>
+                    <p className="text-white/80 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+                        Let&apos;s turn your vision into a reality. No commitment, just a conversation about what&apos;s possible.
+                    </p>
+                    <Magnetic>
+                        <Link href="/contact" className="btn-secondary py-5 px-12 text-lg shadow-2xl">
+                            Start Your Transformation <ArrowRight className="w-5 h-5 ml-2" />
+                        </Link>
+                    </Magnetic>
+                </div>
+            </section>
+        </main >
+    </>
+    )
+}
