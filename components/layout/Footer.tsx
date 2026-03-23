@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Zap, Mail, Phone, MapPin, Twitter, Linkedin, Github, Instagram, ArrowRight, BookOpen, CheckCircle, XCircle } from 'lucide-react'
+import { Zap, Mail, Phone, MapPin, Twitter, Linkedin, Github, Instagram, ArrowRight, BookOpen, CheckCircle, XCircle, MessageCircle } from 'lucide-react'
 
 const footerLinks = {
     Services: [
@@ -20,6 +20,8 @@ const footerLinks = {
 }
 
 const socials = [
+    { icon: Phone, href: 'tel:+918530730065', label: 'Call Us' },
+    { icon: MessageCircle, href: 'https://wa.me/918530730065', label: 'WhatsApp' },
     { icon: Twitter, href: 'https://twitter.com/vibetechnexus', label: 'Twitter' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/vibe-tech-2752373b2/', label: 'LinkedIn' },
     { icon: Instagram, href: 'https://www.instagram.com/vibetechnexus?igsh=Nng3aDY1NjNsb2pp', label: 'Instagram' },

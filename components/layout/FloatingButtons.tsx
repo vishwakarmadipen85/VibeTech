@@ -16,27 +16,6 @@ export default function FloatingButtons() {
 
     return (
         <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-[9999] flex flex-col gap-3 items-end">
-            {/* Phone */}
-            <a
-                href="tel:+918530730065"
-                aria-label="Call us"
-                className="w-12 h-12 rounded-full bg-[#0070f3] flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300"
-                style={{ boxShadow: '0 4px 20px rgba(0,112,243,0.4)' }}
-            >
-                <Phone className="w-5 h-5 text-white" />
-            </a>
-
-            {/* WhatsApp */}
-            <a
-                href="https://wa.me/918530730065"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300"
-                style={{ boxShadow: '0 4px 20px rgba(37,211,102,0.4)' }}
-            >
-                <MessageCircle className="w-5 h-5 text-white" />
-            </a>
 
             {/* Scroll to top — appears after 400px scroll */}
             <button
