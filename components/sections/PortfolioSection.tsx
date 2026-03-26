@@ -12,7 +12,8 @@ const portfolio = [
         category: 'Web',
         tags: ['React', 'Firebase', 'Tailwind'],
         color: '#f97316',
-        desc: 'A premium, desi-themed food ordering website with a smart payment overview and 3D visual integration.',
+        problem: '[Problem]: Needed a modern digital presence to streamline food ordering.',
+        solution: '[Solution]: Developed a premium food ordering website with a smart payment overview.',
         link: 'https://dessichaska.web.app/',
         image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2600&auto=format&fit=crop'
     },
@@ -21,7 +22,8 @@ const portfolio = [
         category: 'Web',
         tags: ['Next.js', 'E-commerce', 'Tailwind'],
         color: '#A30927',
-        desc: 'A premium, sustainable footwear platform focused on conscious comfort and modern minimalist aesthetics.',
+        problem: '[Problem]: Legacy e-commerce platform had poor conversion rates and UX.',
+        solution: '[Solution]: Built a premium, sustainable footwear platform focused on conscious comfort.',
         link: 'https://jocular-centaur-ef899b.netlify.app/',
         image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2600&auto=format&fit=crop'
     },
@@ -30,7 +32,8 @@ const portfolio = [
         category: 'Web',
         tags: ['React', 'Firebase', 'Tailwind'],
         color: '#FF69B4',
-        desc: 'Interactive web application with seamless user experience.',
+        problem: '[Problem]: Required an engaging platform to showcase custom cake designs.',
+        solution: '[Solution]: Created an interactive web application with seamless user experience.',
         link: 'https://layerredlove.web.app/',
         image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=2600&auto=format&fit=crop'
     },
@@ -39,8 +42,9 @@ const portfolio = [
         category: 'Web',
         tags: ['React', 'Firebase', 'Tailwind'],
         color: '#4B9CD3',
-        desc: 'Professional resume building tool for polished CVs.',
-        link: 'https://resumemakerr13.web.app/',
+        problem: '[Problem]: Users struggled to create ATS-friendly resumes quickly.',
+        solution: '[Solution]: Designed a professional resume building tool for polished CVs.',
+        link: 'https://autoresumemaker.netlify.app/',
         image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2600&auto=format&fit=crop'
     },
     {
@@ -48,7 +52,8 @@ const portfolio = [
         category: 'AI',
         tags: ['React', 'Face Recognition', 'Analytics'],
         color: '#22d3ee',
-        desc: 'AI-powered attendance tracking system with face recognition, RFID support, and real-time analytics.',
+        problem: '[Problem]: Manual attendance tracking was prone to errors and time-consuming.',
+        solution: '[Solution]: Deployed an AI-powered attendance system with face recognition.',
         link: 'https://attendence-syatem-app.web.app/',
         image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2600&auto=format&fit=crop'
     }
@@ -132,9 +137,20 @@ export default function PortfolioSection() {
                                 {item.title}
                             </h3>
 
-                            <p className="text-white/70 text-base leading-relaxed mb-8 flex-1 font-light">
-                                {item.desc}
-                            </p>
+                            <div className="flex-1 mb-8 space-y-4">
+                                <div>
+                                    <span className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-1 block">The Problem</span>
+                                    <p className="text-white/70 text-sm leading-relaxed font-light">
+                                        {item.problem}
+                                    </p>
+                                </div>
+                                <div>
+                                    <span className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-1 block">The Solution</span>
+                                    <p className="text-white/70 text-sm leading-relaxed font-light">
+                                        {item.solution}
+                                    </p>
+                                </div>
+                            </div>
 
                             <div className="mt-auto">
                                 <a href={item.link || "#"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-semibold text-white/80 group-hover:text-white transition-colors">

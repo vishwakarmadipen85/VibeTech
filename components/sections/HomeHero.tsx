@@ -42,7 +42,7 @@ export default function HomeHero() {
                             transition={{ delay: 0.3, duration: 0.7 }}
                             className="block"
                         >
-                            We Build
+                            We Build Websites
                         </motion.span>
                         <motion.span
                             initial={{ opacity: 1, y: 20 }}
@@ -50,7 +50,7 @@ export default function HomeHero() {
                             transition={{ delay: 0.4, duration: 0.7 }}
                             className="block text-primary"
                         >
-                            Vibes
+                            That Turn Visitors
                         </motion.span>
                         <motion.span
                             initial={{ opacity: 1, y: 20 }}
@@ -58,7 +58,7 @@ export default function HomeHero() {
                             transition={{ delay: 0.5, duration: 0.7 }}
                             className="block text-white"
                         >
-                            That Convert
+                            Into Customers
                         </motion.span>
                     </h1>
 
@@ -68,7 +68,7 @@ export default function HomeHero() {
                         transition={{ delay: 0.5, duration: 0.7 }}
                         className="text-white/60 text-lg md:text-xl leading-relaxed max-w-md mb-10 font-normal border-l-2 border-primary pl-6"
                     >
-                        The architects of digital strategy, crafting websites, apps, and intelligent AI solutions that captivate and drive real results.
+                        We help businesses grow with modern websites, apps, and AI solutions.
                     </motion.p>
 
                     <motion.div
@@ -80,7 +80,7 @@ export default function HomeHero() {
                         <div className="flex flex-col sm:flex-row gap-4">
                             <Magnetic>
                                 <Link href="/contact" className="btn-primary group relative overflow-hidden px-10 py-4 text-lg skew-x-[-10deg]">
-                                    <span className="relative z-10 skew-x-[10deg] inline-block uppercase font-black">Get a Quote</span>
+                                    <span className="relative z-10 skew-x-[10deg] inline-block uppercase font-black">Book Free Call</span>
                                     <div className="absolute inset-0 bg-white/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]" />
                                 </Link>
                             </Magnetic>

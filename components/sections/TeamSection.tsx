@@ -5,7 +5,7 @@ import { Linkedin, Twitter, Github, Globe } from 'lucide-react'
 
 const team = [
     { name: 'Anas Shaikh', role: 'Founder & CTO', image: '/ANAS.jpeg', social: { github: 'https://github.com/Blexedanas', linkedin: 'https://www.linkedin.com/in/anas-shaikh-a0ba1a2b1/' } },
-    { name: 'Dipen Vishwakarma', role: 'Co-Founder & CEO', image: '/Dipen.jpeg', social: { github: 'https://github.com/vishwakarmadipen85', portfolio: 'https://dipenvishportfolio.netlify.app/', linkedin: 'https://www.linkedin.com/in/dipen-vishwakarma-976705303/' } },
+    { name: 'Dipen Vishwakarma', role: 'Co-Founder & CEO', image: '/Dipen.png', social: { github: 'https://github.com/vishwakarmadipen85', portfolio: 'https://dipenvishportfolio.netlify.app/', linkedin: 'https://www.linkedin.com/in/dipen-vishwakarma-976705303/' } },
     { name: 'Amaan Shaikh', role: 'UI/UX Head', image: '/Amaan.jpeg', social: { linkedin: '#', twitter: '#' } },
 ]
 

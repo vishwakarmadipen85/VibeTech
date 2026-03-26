@@ -15,9 +15,9 @@ const values = [
 ]
 
 const team = [
-    { name: 'Anas Shaikh', image: '/ANAS.jpeg', role: 'Founder & CTO', color: 'hsl(260, 70%, 65%)', social: { github: 'https://github.com/Blexedanas', linkedin: 'https://www.linkedin.com/in/anas-shaikh-a0ba1a2b1/' } },
-    { name: 'Dipen Vishwakarma', image: '/Dipen.jpeg', role: 'Co-Founder & CEO', color: 'hsl(20, 70%, 55%)', social: { github: 'https://github.com/vishwakarmadipen85', portfolio: 'https://dipenvishportfolio.netlify.app/', linkedin: 'https://www.linkedin.com/in/dipen-vishwakarma-976705303/' } },
-    { name: 'Amaan Shaikh', image: '/Amaan.jpeg', role: 'UI/UX Head', color: 'hsl(200, 70%, 55%)' },
+    { name: 'Anas Shaikh', image: '/ANAS.jpeg', role: 'Founder & CTO', color: 'hsl(260, 70%, 65%)', social: { github: 'https://github.com/Blexedanas', portfolio: 'https://anasportfoliio.web.app/', linkedin: 'https://www.linkedin.com/in/anas-shaikh-a0ba1a2b1/' } },
+    { name: 'Dipen Vishwakarma', image: '/Dipen.png', role: 'Co-Founder & CEO', color: 'hsl(20, 70%, 55%)', social: { github: 'https://github.com/vishwakarmadipen85', portfolio: 'https://dipenvishportfolio.netlify.app/', linkedin: 'https://www.linkedin.com/in/dipen-vishwakarma-976705303/' } },
+    { name: 'Amaan Shaikh', image: '/Amaan.jpeg', role: 'UI/UX Head', color: 'hsl(200, 70%, 55%)', social: { github: 'https://github.com/amaanshaiikh', linkedin: 'https://www.linkedin.com/in/amaan-shaikh-781358326/' } },
 ]
 
 

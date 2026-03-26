@@ -27,7 +27,7 @@ export default function CtaBannerSection() {
 
                 <Magnetic>
                     <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-primary text-white hover:bg-primary-dark transition-colors rounded-full py-4 px-10 text-base font-semibold shadow-xl shadow-primary/20 group">
-                        Start Your Project
+                        Book Free Call
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                 </Magnetic>

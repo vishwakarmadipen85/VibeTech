@@ -8,14 +8,14 @@ import Magnetic from '@/components/ui/Magnetic'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const services = [
-    { name: 'Website Development', href: '/services/web', icon: '🌐' },
-    { name: 'E-Commerce Website', href: '/services/ecommerce', icon: '🛒' },
-    { name: 'Mobile Apps', href: '/services/app', icon: '📱' },
-    { name: 'UI/UX Design', href: '/services/ui-ux', icon: '🎨' },
-    { name: 'Digital Marketing', href: '/services/marketing', icon: '📈' },
-    { name: 'Maintenance (AMC)', href: '/services/amc', icon: '🛠️' },
-    { name: 'Custom Software', href: '/services/software', icon: '💻' },
-    { name: 'AI & ML Solutions', href: '/services/ai-ml', icon: '🧠' },
+    { name: 'Website Development', href: '/services/web' },
+    { name: 'E-Commerce Website', href: '/services/ecommerce' },
+    { name: 'Mobile Apps', href: '/services/app' },
+    { name: 'UI/UX Design', href: '/services/ui-ux' },
+    { name: 'Digital Marketing', href: '/services/marketing' },
+    { name: 'Maintenance (AMC)', href: '/services/amc' },
+    { name: 'Custom Software', href: '/services/software' },
+    { name: 'AI & ML Solutions', href: '/services/ai-ml' },
 ]
 
 const navLinks = [
@@ -117,9 +117,8 @@ export default function Navbar() {
                                                     <Link
                                                         key={s.href}
                                                         href={s.href}
-                                                        className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors duration-150 group/item"
+                                                        className="flex items-center px-4 py-3 rounded-xl hover:bg-white/5 transition-colors duration-150 group/item"
                                                     >
-                                                        <span className="text-lg">{s.icon}</span>
                                                         <span className={`text-sm font-medium transition-colors ${pathname === s.href ? 'text-primary' : 'text-slate-700 group-hover/item:text-primary'
                                                             }`}
                                                             style={{ color: pathname === s.href ? 'var(--primary)' : 'var(--text-2)' }}
@@ -147,7 +146,7 @@ export default function Navbar() {
                             </a>
                             <Magnetic>
                                 <Link href="/contact" className="btn-primary text-sm py-2.5 px-5">
-                                    Get Started
+                                    Book Free Call
                                 </Link>
                             </Magnetic>
                         </div>
@@ -218,7 +217,7 @@ export default function Navbar() {
                                     onClick={() => setMobileOpen(false)}
                                     className="btn-primary justify-center py-4 text-center mt-4"
                                 >
-                                    Start Your Project
+                                    Book Free Call
                                 </Link>
                             </div>
                         </motion.div>

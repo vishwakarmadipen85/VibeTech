@@ -18,7 +18,7 @@ const founders = [
     {
         name: "Dipen Vishwakarma",
         role: "Co-Founder & CEO",
-        image: "/Dipen.jpeg",
+        image: "/Dipen.png",
         bio: "Strategic visionary with a background in engineering and digital transformation. Dipen leads VIBETECH's mission to redefine how brands interact with 3D technology.",
         skills: ["STRATEGY", "OPERATIONS", "PRODUCT DESIGN"],
         linkedin: "https://www.linkedin.com/in/dipen-vishwakarma-976705303/",

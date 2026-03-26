@@ -42,7 +42,7 @@ const projects = [
         tags: ['React', 'Firebase', 'Tailwind'],
         color: '#4B9CD3',
         desc: 'Professional resume building tool for polished CVs.',
-        link: 'https://resumemakerr13.web.app/',
+        link: 'https://autoresumemaker.netlify.app/',
         image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2600&auto=format&fit=crop'
     },
     {
