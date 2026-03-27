@@ -182,7 +182,7 @@ export default function TermsPage() {
                                 <Mail className="w-5 h-5 text-[#F47C35]" />
                                 <div className="flex flex-col">
                                     <span className="text-white/30 text-[10px] uppercase font-bold tracking-wider">Email</span>
-                                    <a href="mailto:vibetechnexus@gmail.com" className="hover:text-white transition-colors">vibetechnexus@gmail.com</a>
+                                    <a href="mailto:hello@vibetech.online" className="hover:text-white transition-colors">hello@vibetech.online</a>
                                 </div>
                             </div>
                             <div className="flex items-center gap-3 text-white/60 text-sm bg-white/5 p-4 rounded-xl border border-white/5">

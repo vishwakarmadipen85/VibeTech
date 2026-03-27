@@ -243,7 +243,7 @@ export default function AboutPage() {
                         {[
                             { city: 'India', address: 'Global Remote Delivery', phone: '+91 85307 30065' },
                             { city: 'WhatsApp', address: 'Available 24/7 for Inquiry', phone: '+91 85307 30065' },
-                            { city: 'Email', address: 'Official Correspondence', phone: 'vibetechnexus@gmail.com' }
+                            { city: 'Email', address: 'Official Correspondence', phone: 'hello@vibetech.online' }
                         ].map((loc, i) => (
                             <motion.div
                                 key={loc.city}

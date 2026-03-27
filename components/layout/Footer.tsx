@@ -111,7 +111,7 @@ export default function Footer() {
                         <ul className="space-y-2">
                             <li className="flex items-center gap-2 text-white/80 text-sm" style={{ color: 'var(--text-2)' }}>
                                 <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
-                                <a href="mailto:vibetechnexus@gmail.com" className="hover:text-primary transition-colors">vibetechnexus@gmail.com</a>
+                                <a href="mailto:hello@vibetech.online" className="hover:text-primary transition-colors">hello@vibetech.online</a>
                             </li>
                             <li className="flex items-center gap-2 text-white/80 text-sm" style={{ color: 'var(--text-2)' }}>
                                 <Phone className="w-3.5 h-3.5 text-primary shrink-0" />

@@ -79,7 +79,7 @@ All third parties are required to maintain confidentiality and security.`
 • Request deletion
 • Withdraw consent
 
-To exercise your rights, contact: vibetechnexus@gmail.com`
+To exercise your rights, contact: hello@vibetech.online`
     },
     {
         icon: Cookie,
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
                                 <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
                                     <Mail className="w-4 h-4 text-[#F47C35]" />
                                 </div>
-                                <a href="mailto:vibetechnexus@gmail.com" className="hover:text-white transition-colors">vibetechnexus@gmail.com</a>
+                                <a href="mailto:hello@vibetech.online" className="hover:text-white transition-colors">hello@vibetech.online</a>
                             </div>
                             <div className="flex items-center gap-3 text-white/60 text-sm">
                                 <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
