@@ -241,8 +241,8 @@ export default function AboutPage() {
                     </h2>
                     <div className="grid md:grid-cols-3 gap-8">
                         {[
-                            { city: 'India', address: 'Global Remote Delivery', phone: '+91 85307 30065' },
-                            { city: 'WhatsApp', address: 'Available 24/7 for Inquiry', phone: '+91 85307 30065' },
+                            { city: 'India', address: 'Global Remote Delivery', phone: '+91 797746739' },
+                            { city: 'WhatsApp', address: 'Available 24/7 for Inquiry', phone: '+91 797746739' },
                             { city: 'Email', address: 'Official Correspondence', phone: 'hello@vibetech.online' }
                         ].map((loc, i) => (
                             <motion.div

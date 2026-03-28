@@ -20,12 +20,12 @@ const footerLinks = {
 }
 
 const socials = [
-    { icon: Phone, href: 'tel:+918530730065', label: 'Call Us' },
-    { icon: MessageCircle, href: 'https://wa.me/918530730065', label: 'WhatsApp' },
-    { icon: Twitter, href: 'https://twitter.com/vibetechnexus', label: 'Twitter' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/vibe-tech-2752373b2/', label: 'LinkedIn' },
-    { icon: Instagram, href: 'https://www.instagram.com/vibetechnexus?igsh=Nng3aDY1NjNsb2pp', label: 'Instagram' },
-    { icon: BookOpen, href: 'https://Medium.com/@shaiikhanass', label: 'Medium' },
+    { icon: Phone, href: 'tel:+91797746739', label: 'Call Us' },
+    { icon: MessageCircle, href: 'https://wa.me/91797746739', label: 'WhatsApp' },
+    { icon: Twitter, href: 'https://x.com/VibeTech129110', label: 'Twitter' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/company/112223003/', label: 'LinkedIn' },
+    { icon: Instagram, href: 'https://www.instagram.com/vibetech_online/', label: 'Instagram' },
+    { icon: BookOpen, href: 'https://medium.com/@vibetechonline', label: 'Medium' },
 ]
 
 export default function Footer() {
@@ -115,7 +115,7 @@ export default function Footer() {
                             </li>
                             <li className="flex items-center gap-2 text-white/80 text-sm" style={{ color: 'var(--text-2)' }}>
                                 <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
-                                <a href="tel:+918530730065" className="hover:text-primary transition-colors">+91 85307 30065</a>
+                                <a href="tel:+91797746739" className="hover:text-primary transition-colors">+91 797746739</a>
                             </li>
                             <li className="flex items-start gap-2 text-white/80 text-sm" style={{ color: 'var(--text-2)' }}>
                                 <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />

@@ -36,24 +36,24 @@ const cards = [
 
 export default function WhyUsSection() {
     return (
-        <section className="py-24 relative bg-navy-mid border-t border-white/5" id="why-us">
+        <section className="py-12 md:py-24 px-4 md:px-0 relative bg-navy-mid border-t border-white/5" id="why-us">
             {/* Background ambient glow */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(163,9,39,0.05)_0%,transparent_70%)] pointer-events-none" />
 
             <div className="container-custom mx-auto relative z-10">
 
-                <div className="flex flex-col md:flex-row items-end justify-between gap-8 mb-16 reveal">
-                    <div className="max-w-2xl">
+                <div className="flex flex-col md:flex-row items-center md:items-end justify-between text-center md:text-left gap-8 mb-12 md:mb-16 reveal">
+                    <div className="max-w-2xl flex flex-col items-center md:items-start">
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/80 text-sm font-medium mb-6 backdrop-blur-sm">
                             <span className="w-2 h-2 rounded-full bg-primary" />
                             IT Solutions
                         </div>
-                        <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-white tracking-tight">
-                            Features That <br />
+                        <h2 className="font-display font-bold text-3xl md:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+                            Features That <br className="hidden md:block" />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">Drive Success.</span>
                         </h2>
                     </div>
-                    <p className="text-white/80 text-lg md:text-xl font-light leading-relaxed max-w-md pb-2">
+                    <p className="text-white/80 text-base md:text-xl font-light leading-relaxed max-w-md pb-2 mt-4 md:mt-0">
                         We engineer digital ecosystems that define industry standards and provide measurable value to your business.
                     </p>
                 </div>

@@ -138,11 +138,11 @@ export default function Navbar() {
                         <div className="hidden md:flex items-center gap-4">
                             {/* Quick phone */}
                             <a
-                                href="tel:+918530730065"
+                                href="tel:+91797746739"
                                 className="flex items-center gap-1.5 text-slate-500 hover:text-primary text-sm transition-colors"
                             >
                                 <Phone className="w-3.5 h-3.5 text-primary" />
-                                +91 85307 30065
+                                +91 797746739
                             </a>
                             <Magnetic>
                                 <Link href="/contact" className="btn-primary text-sm py-2.5 px-5">
@@ -209,8 +209,8 @@ export default function Navbar() {
                         >
                             <p className="text-slate-400 text-xs uppercase tracking-widest mb-6">Connect With Us</p>
                             <div className="flex flex-col gap-4">
-                                <a href="tel:+918530730065" className="flex items-center gap-3 text-white/80 hover:text-primary transition-colors text-lg">
-                                    <Phone className="w-5 h-5 text-primary" /> +91 85307 30065
+                                <a href="tel:+91797746739" className="flex items-center gap-3 text-white/80 hover:text-primary transition-colors text-lg">
+                                    <Phone className="w-5 h-5 text-primary" /> +91 797746739
                                 </a>
                                 <Link
                                     href="/contact"

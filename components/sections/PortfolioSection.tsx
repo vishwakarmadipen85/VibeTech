@@ -8,6 +8,16 @@ import Image from 'next/image'
 
 const portfolio = [
     {
+        title: 'Auto Portfolio Maker',
+        category: 'Web App',
+        tags: ['React', 'Tailwind', 'AI'],
+        color: '#8b5cf6',
+        problem: '[Problem]: Developers spend too much time building and updating text-heavy portfolios.',
+        solution: '[Solution]: Deployed a streamlined generator for building interactive web portfolios instantly.',
+        link: 'https://vibeportfoliomaker.netlify.app/',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2600&auto=format&fit=crop'
+    },
+    {
         title: 'Dessi Chaska',
         category: 'Web',
         tags: ['React', 'Firebase', 'Tailwind'],
@@ -65,31 +75,31 @@ export default function PortfolioSection() {
     return (
         <section className="py-24 bg-navy relative border-t border-white/5">
             <div className="container-custom relative z-10">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-0 mb-16 reveal">
                     <div>
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/80 text-sm font-medium mb-6 backdrop-blur-sm">
                             <span className="w-2 h-2 rounded-full bg-primary" />
                             Our Selected Work
                         </div>
                         <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-5xl text-white leading-tight tracking-tight">
-                            Projects That <br />
+                            Projects That <br className="hidden md:block" />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-white">Define Excellence</span>
                         </h2>
                     </div>
-                    <Link href="/portfolio" className="inline-flex items-center gap-2 text-white/80 hover:text-white mt-8 md:mt-0 group pb-1 border-b border-white/20 hover:border-white transition-colors">
+                    <Link href="/portfolio" className="inline-flex items-center gap-2 text-white/80 hover:text-white mt-4 md:mt-0 group pb-1 border-b border-white/20 hover:border-white transition-colors">
                         <span className="font-semibold">View All Case Studies</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                 </div>
 
                 {/* Filter tabs */}
-                <div className="flex flex-wrap gap-3 mb-12 reveal">
-                    {['All', 'Web', 'Mobile', 'AI'].map(tab => (
+                <div className="flex overflow-x-auto gap-3 mb-12 reveal pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap md:overflow-visible [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                    {['All', 'Web', 'Web App', 'Mobile', 'AI'].map(tab => (
                         <button
                             key={tab}
                             onClick={() => setActivePortfolioTab(tab)}
-                            className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${activePortfolioTab === tab
-                                ? 'bg-primary text-white shadow-md scale-105'
+                            className={`whitespace-nowrap flex-shrink-0 px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${activePortfolioTab === tab
+                                ? 'bg-primary text-white shadow-md md:scale-105'
                                 : 'bg-white/5 text-white/80 border border-white/5 hover:border-white/20 hover:text-white shadow-sm'
                                 }`}
                         >

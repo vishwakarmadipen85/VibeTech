@@ -10,6 +10,15 @@ import Image from 'next/image'
 
 const projects = [
     {
+        title: 'Auto Portfolio Maker',
+        category: 'Web App',
+        tags: ['React', 'Tailwind', 'AI'],
+        color: '#8b5cf6',
+        desc: 'Deployed a streamlined generator for building interactive web portfolios instantly, reducing technical overhead.',
+        link: 'https://vibeportfoliomaker.netlify.app/',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2600&auto=format&fit=crop'
+    },
+    {
         title: 'Dessi Chaska',
         category: 'Web',
         tags: ['React', 'Firebase', 'Tailwind'],
@@ -56,7 +65,7 @@ const projects = [
     }
 ]
 
-const filters = ['All', 'Web', 'Mobile', 'AI', 'Design']
+const filters = ['All', 'Web', 'Web App', 'Mobile', 'AI', 'Design']
 
 export default function PortfolioPage() {
     const [active, setActive] = useState('All')

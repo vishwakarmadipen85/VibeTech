@@ -42,7 +42,7 @@ export default function HomeHero() {
                             transition={{ delay: 0.3, duration: 0.7 }}
                             className="block"
                         >
-                            We Build Websites
+                            Launch Smarter.
                         </motion.span>
                         <motion.span
                             initial={{ opacity: 1, y: 20 }}
@@ -50,15 +50,7 @@ export default function HomeHero() {
                             transition={{ delay: 0.4, duration: 0.7 }}
                             className="block text-primary"
                         >
-                            That Turn Visitors
-                        </motion.span>
-                        <motion.span
-                            initial={{ opacity: 1, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5, duration: 0.7 }}
-                            className="block text-white"
-                        >
-                            Into Customers
+                            Scale Faster.
                         </motion.span>
                     </h1>
 

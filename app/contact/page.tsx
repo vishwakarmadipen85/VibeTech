@@ -10,7 +10,7 @@ import ParticleBackground from '@/components/ui/ParticleBackground'
 
 const contactInfo = [
     { icon: Mail, label: 'Email Us', value: 'hello@vibetech.online', href: 'mailto:hello@vibetech.online', color: '#A30927' },
-    { icon: Phone, label: 'Call / WhatsApp', value: '+91 85307 30065', href: 'https://wa.me/918530730065', color: '#FFFFFF' },
+    { icon: Phone, label: 'Call / WhatsApp', value: '+91 797746739', href: 'https://wa.me/91797746739', color: '#FFFFFF' },
     { icon: MapPin, label: 'Location', value: 'India (Global Remote Delivery)', href: '#', color: '#A30927' },
 ]
 
