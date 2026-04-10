@@ -21,6 +21,13 @@ export default function Home() {
                 <PortfolioSection />
                 {/* <PricingSection /> */}
                 <CtaBannerSection />
+                
+                {/* SEO Link */}
+                <div className="container-custom py-8 border-t border-white/5 opacity-50 hover:opacity-100 transition-opacity">
+                    <a href="/digital-marketing-agency-virar" className="text-sm text-white/50 hover:text-primary transition-colors">
+                        Digital Marketing in Virar
+                    </a>
+                </div>
             </main>
         </ObserverProvider>
     )

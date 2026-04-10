@@ -38,6 +38,7 @@ export const metadata: Metadata = {
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import FloatingButtons from '@/components/layout/FloatingButtons'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 export default function RootLayout({
     children,
@@ -60,6 +61,7 @@ export default function RootLayout({
                     <main>{children}</main>
                     <Footer />
                 </SmoothScrollProvider>
+                <SpeedInsights />
             </body>
         </html>
     )
